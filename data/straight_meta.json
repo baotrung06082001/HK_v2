@@ -1,0 +1,244 @@
+{
+  "schema": "drone_chase.dataset/1",
+  "name": "straight",
+  "io_schema_version": 1,
+  "seed": 1,
+  "clock": "SIM",
+  "alt_datum": "AMSL",
+  "origin": {
+    "lat_deg": 36.6372,
+    "lon_deg": 127.4897,
+    "alt_m": 60.0
+  },
+  "conventions": "CONVENTIONS.md v1: internal ENU; GPS/NED measurements; heading psi CCW from +East; SIM clock",
+  "scenario": {
+    "name": "straight",
+    "description": "Straight 600 m at 20 m/s (~72 km/h) heading East. Exercises constant-velocity (CV) model.",
+    "seed": 1,
+    "dt_s": 0.02,
+    "start": {
+      "e_m": 0.0,
+      "n_m": 0.0,
+      "up_m": 0.0,
+      "psi_deg": 0.0,
+      "speed_mps": 20.0
+    },
+    "vehicle": {},
+    "tracker": {},
+    "segments": [
+      {
+        "type": "straight",
+        "length_m": 600.0,
+        "speed_mps": 20.0
+      }
+    ]
+  },
+  "vehicle": {
+    "wheelbase_m": 2.7,
+    "max_steer_rad": 0.55,
+    "max_steer_rate_rad_s": 0.6,
+    "max_accel_mps2": 3.0,
+    "max_brake_mps2": 6.0,
+    "max_speed_mps": 45.0,
+    "max_lat_accel_mps2": 4.0
+  },
+  "link": {
+    "rate_hz": 10.0,
+    "epoch_jitter_s": 0.002,
+    "t_first_s": null,
+    "station": {
+      "e_m": -40.0,
+      "n_m": -80.0,
+      "up_m": 15.0
+    },
+    "noise": {
+      "mode": "snr",
+      "bandwidth_hz": 100000000.0,
+      "carrier_hz": 28000000000.0,
+      "beamwidth_az_deg": 5.0,
+      "beamwidth_el_deg": 8.0,
+      "monopulse_k": 1.6,
+      "t_cpi_s": 0.01,
+      "snr_ref_db": 35.0,
+      "r_ref_m": 100.0,
+      "snr_exponent": 4.0,
+      "snr_max_db": 50.0,
+      "tangential_vel_per_s": 0.3,
+      "sigma_r_m": 1.0,
+      "sigma_az_deg": 0.5,
+      "sigma_el_deg": 1.0,
+      "sigma_vr_mps": 0.1,
+      "sigma_vt_mps": 1.0,
+      "report_sigma_scale": 1.0,
+      "report_sigma_floor_r_m": 0.5,
+      "report_sigma_floor_ang_deg": 0.1,
+      "min_range_m": 5.0
+    },
+    "bias": {
+      "range_m": {
+        "sigma_per_sqrt_s": 0.05,
+        "tau_s": 60.0,
+        "init_std": 0.5,
+        "max_abs": 3.0
+      },
+      "az_deg": {
+        "sigma_per_sqrt_s": 0.01,
+        "tau_s": 60.0,
+        "init_std": 0.1,
+        "max_abs": 0.5
+      },
+      "el_deg": {
+        "sigma_per_sqrt_s": 0.01,
+        "tau_s": 60.0,
+        "init_std": 0.1,
+        "max_abs": 0.5
+      },
+      "vr_mps": {
+        "sigma_per_sqrt_s": 0.0,
+        "tau_s": null,
+        "init_std": 0.0,
+        "max_abs": null
+      }
+    },
+    "drop": {
+      "p_random": 0.05,
+      "burst": {
+        "p_gb": 0.01,
+        "p_bg": 0.3,
+        "p_loss_bad": 1.0
+      },
+      "snr_min_db": 0.0,
+      "max_range_m": null,
+      "az_center_deg": null,
+      "az_halfwidth_deg": 180.0,
+      "el_min_deg": -90.0,
+      "el_max_deg": 90.0,
+      "blackout_zones": [],
+      "blackout_times_s": [],
+      "p_missing_vel": 0.0,
+      "p_missing_alt": 0.0
+    },
+    "delay": {
+      "base_s": 0.05,
+      "jitter_mean_s": 0.02,
+      "spike_prob": 0.01,
+      "spike_s": 0.4
+    },
+    "clock": {
+      "offset_s": 0.005,
+      "drift_ppm": 0.5,
+      "rw_sigma_s_per_sqrt_s": 0.0
+    },
+    "source": "isac_sim"
+  },
+  "files": {
+    "truth": {
+      "name": "straight_truth.csv",
+      "sha256": "0aa88e23bfe2c65a39ee53fe4ee43a45889d746020be90bad7a581dc412b0c2f"
+    },
+    "meas": {
+      "name": "straight_meas.csv",
+      "sha256": "12a460e84e423920919e9bf2f85ef37955777689dbec69f4dfdd4be0723ebd98"
+    }
+  },
+  "columns": {
+    "truth": {
+      "t_s": "s, simulation time (clock=SIM)",
+      "pE_m": "m, ENU East relative to Origin",
+      "pN_m": "m, ENU North",
+      "pU_m": "m, ENU Up relative to Origin alt0",
+      "vE_mps": "m/s, ENU",
+      "vN_mps": "m/s, ENU",
+      "vU_mps": "m/s, ENU",
+      "speed_mps": "m/s, ground speed = |v|",
+      "psi_rad": "rad, heading psi CCW from +East in [-pi, pi)",
+      "omega_rad_s": "rad/s, d(psi)/dt (> 0 left turn)",
+      "a_long_mps2": "m/s^2, true longitudinal acceleration",
+      "a_lat_mps2": "m/s^2, lateral acceleration = v*omega",
+      "delta_rad": "rad, front-wheel steering angle"
+    },
+    "meas": {
+      "seq": "epoch index (sampling order); differs from arrival order when out-of-sequence",
+      "t_true_s": "s, true validity timestamp (evaluation only; not fed to EKF)",
+      "status": "0 delivered; 1 random loss; 2 burst loss; 3 out of coverage; 4 blackout; 5 low SNR",
+      "snr_db": "dB",
+      "r_m": "m, true station-to-target slant range",
+      "az_rad": "rad, ENU azimuth (CCW from +East)",
+      "el_rad": "rad, elevation angle",
+      "true_pE_m": "m",
+      "true_pN_m": "m",
+      "true_pU_m": "m",
+      "true_vE_mps": "m/s",
+      "true_vN_mps": "m/s",
+      "true_vU_mps": "m/s",
+      "sig_r_m": "m, true modeled range sigma",
+      "sig_az_rad": "rad",
+      "sig_el_rad": "rad",
+      "sig_vr_mps": "m/s",
+      "sig_vt_mps": "m/s, tangential velocity sigma",
+      "bias_r_m": "m, true slow range bias",
+      "bias_az_rad": "rad",
+      "bias_el_rad": "rad",
+      "bias_vr_mps": "m/s",
+      "clock_eps_s": "s, clock offset eps = t_ISAC - t_drone",
+      "delay_s": "s, true transmission delay (t_rx - t_true)",
+      "t_meas_s": "s, ISAC-reported measurement timestamp = t_true + eps",
+      "t_rx_s": "s, reception timestamp on drone clock",
+      "arrival_rank": "arrival order (0, 1, ...); -1 if dropped",
+      "lat_deg": "deg WGS84",
+      "lon_deg": "deg WGS84",
+      "alt_amsl_m": "m AMSL (blank if missing)",
+      "vN_mps": "m/s NED (measured)",
+      "vE_mps": "m/s NED (measured)",
+      "vD_mps": "m/s NED, Down positive (measured)",
+      "sigN_m": "m, reported sigma",
+      "sigE_m": "m",
+      "sigD_m": "m",
+      "rho_NE": "N-E position error correlation",
+      "sigvN_mps": "m/s, reported marginal velocity sigma",
+      "sigvE_mps": "m/s",
+      "sigvD_mps": "m/s"
+    }
+  },
+  "status_codes": {
+    "0": "delivered",
+    "1": "random_loss",
+    "2": "burst_loss",
+    "3": "out_of_coverage",
+    "4": "blackout",
+    "5": "low_snr"
+  },
+  "stats": {
+    "truth": {
+      "n_samples": 1501,
+      "dt_s": 0.019999999999999574,
+      "duration_s": 29.99999999999945,
+      "max_speed_mps": 20.0,
+      "max_abs_a_lat_mps2": 0.0,
+      "path_length_m": 599.9999999999831
+    },
+    "link": {
+      "n_epochs": 300,
+      "n_delivered": 282,
+      "counts": {
+        "delivered": 282,
+        "random_loss": 17,
+        "burst_loss": 1,
+        "out_of_coverage": 0,
+        "blackout": 0,
+        "low_snr": 0
+      },
+      "delivery_ratio": 0.94,
+      "n_out_of_sequence": 5,
+      "delay_s": {
+        "mean": 0.07671737424829844,
+        "max": 0.48747717223014186
+      }
+    }
+  },
+  "notes": [
+    "t_true_s, true_*, sig_*, bias_*, clock_eps_s, delay_s, snr_db are for evaluation only and must not be fed into the EKF.",
+    "Messages carry marginal velocity sigmas only (no cross-correlation); position carries rho_NE.",
+    "Arrival order is sorted by t_rx_s (arrival_rank column); sampling order is seq."
+  ]
+}

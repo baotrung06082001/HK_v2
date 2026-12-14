@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="iris_fixed_cam">
+    <include>
+      <uri>model://iris_with_ardupilot</uri>
+      <name>iris_with_ardupilot</name>
+    </include>
+
+    <link name="cam_link">
+      <pose degrees="true">0.12 0 -0.03 0 45 0</pose>
+      <inertial>
+        <mass>0.01</mass>
+        <inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <visual name="cam_body">
+        <geometry><box><size>0.03 0.05 0.03</size></box></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+      <visual name="cam_lens">
+        <pose degrees="true">0.02 0 0 0 90 0</pose>
+        <geometry><cylinder><radius>0.01</radius><length>0.01</length></cylinder></geometry>
+        <material><ambient>0.2 0.4 0.9 1</ambient><diffuse>0.2 0.4 0.9 1</diffuse></material>
+      </visual>
+      <sensor name="chase_camera" type="camera">
+        <gz_frame_id>cam_link</gz_frame_id>
+        <topic>chase/camera/image</topic>
+        <camera>
+          <horizontal_fov>1.5707963</horizontal_fov>
+          <image><width>1440</width><height>1080</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>1500</far></clip>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>60.3</update_rate>
+        <visualize>1</visualize>
+      </sensor>
+    </link>
+
+    <joint name="cam_joint" type="fixed">
+      <parent>iris_with_ardupilot::iris_with_standoffs::base_link</parent>
+      <child>cam_link</child>
+    </joint>
+  </model>
+</sdf>

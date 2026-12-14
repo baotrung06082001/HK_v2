@@ -1,0 +1,10 @@
+WPNAV_SPEED     2500
+WPNAV_ACCEL     600
+WPNAV_SPEED_UP  500
+WPNAV_SPEED_DN  400
+WPNAV_ACCEL_Z   300
+PSC_JERK_XY     12
+PSC_JERK_Z      8
+ANGLE_MAX       3500
+# Disable SITL SIGFPE crash trap so extreme post-impact tumbling cannot abort arducopter and freeze Gazebo lockstep.
+SIM_FLOAT_EXCEPT 0

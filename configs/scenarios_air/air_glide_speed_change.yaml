@@ -1,0 +1,15 @@
+# Airborne target (drone / fixed-wing UAV). Spawns 1200 m from BS at 100 m altitude, heading toward BS (ψ = 180°); BS is ENU origin.
+# Geometry is defined relative to spawn pose -> matches design when spawned 1200 m from BS pointing directly at BS.
+# Turns use 2D coordinated bank (φ = atan(v²/(gR))); altitude follows grade (-0.052 ≈ 3° descent, +0.08 ≈ 4.6° climb).
+name: air_glide_speed_change
+description: Straight approach with deterministic speed changes (no randomization) - 14 m/s, decelerate to 10 m/s on 3 deg glide, go-around accelerate to 18 m/s (clamped by GUI v_max cap of 14 m/s).
+seed: 37
+dt_s: 0.02
+grade_smooth_m: 50.0     # Smooth grade transition (vertical acceleration <= ~0.5 m/s^2)
+vehicle: {max_accel_mps2: 1.0, max_brake_mps2: 1.0}   # Aircraft longitudinal limits: smooth speed change (<= 1 m/s^2)
+start: {e_m: 1200.0, n_m: 0.0, up_m: 100.0, psi_deg: 180.0, speed_mps: 14.0}
+segments:
+  - {type: straight, length_m: 300.0, speed_mps: 14.0}
+  - {type: straight, length_m: 900.0, grade: -0.052, speed_mps: 10.0}
+  - {type: straight, length_m: 600.0, grade: 0.08, speed_mps: 18.0}
+  - {type: straight, length_m: 400.0, speed_mps: 18.0}

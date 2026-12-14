@@ -1,0 +1,25 @@
+name: long_urban
+description: "Urban ~200 s: stop-and-go, left/right turns (R = 30-40 m), lane changes, loop around base. Driving intent changes every 10-20 s."
+seed: 13
+dt_s: 0.02
+start: {e_m: -120.0, n_m: 0.0, up_m: 0.0, psi_deg: 0.0, speed_mps: 14.0}
+segments:
+  - {type: straight, length_m: 120.0, speed_mps: 14.0}
+  - {type: stop, duration_s: 6.0}
+  - {type: straight, length_m: 90.0, speed_mps: 13.0}
+  - {type: arc, radius_m: 30.0, angle_deg: 90.0, speed_mps: 7.0}
+  - {type: straight, length_m: 150.0, speed_mps: 13.0}
+  - {type: lane_change, offset_m: 3.5, length_m: 60.0}
+  - {type: straight, length_m: 60.0}
+  - {type: arc, radius_m: 35.0, angle_deg: 90.0, speed_mps: 8.0}
+  - {type: straight, length_m: 160.0, speed_mps: 13.0}
+  - {type: stop, duration_s: 5.0}
+  - {type: straight, length_m: 100.0, speed_mps: 13.0}
+  - {type: arc, radius_m: 40.0, angle_deg: 90.0, speed_mps: 8.0}
+  - {type: straight, length_m: 200.0, speed_mps: 14.0}
+  - {type: arc, radius_m: 40.0, angle_deg: 90.0, speed_mps: 8.0}
+  - {type: straight, length_m: 100.0, speed_mps: 13.0}
+  - {type: lane_change, offset_m: -3.5, length_m: 60.0}
+  - {type: straight, length_m: 100.0}
+  - {type: arc, radius_m: 30.0, angle_deg: -90.0, speed_mps: 7.0}
+  - {type: straight, length_m: 120.0, speed_mps: 13.0}

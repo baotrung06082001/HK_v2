@@ -1,0 +1,48 @@
+model: auto                     # auto (data-driven CV/CA/CTRV selection) | cv | ca | ctrv
+
+ekf:
+  lag_s: 2.0                    # out-of-sequence buffer; older measurements are dropped
+  max_step_s: 0.5               # sub-stepping limit for large propagation dt
+  gate_prob: 0.999              # Mahalanobis chi-squared gating probability
+  max_consecutive_rejects: 10   # consecutive rejections before reinitialization
+  r_pos_scale: 1.0              # scale factor on ISAC-reported position variance
+  r_vel_scale: 1.0
+  r_pos_floor_m: 0.0            # additive variance floor to absorb unmodeled slow bias
+  r_vel_floor_mps: 0.0
+
+# Filter process noise Q (tracking / smoothing)
+ctrv:
+  sigma_a_mps2: 1.5             # 1-sigma delta-v over 1 s
+  sigma_alpha_rad_s2: 0.02      # 1-sigma delta-omega over 1 s
+  tau_omega_s: null             # null = pure CTRV; float = exponential turn-rate decay
+  sigma_psi_stop_rad: 0.05
+  v_freeze_mps: 0.5
+cv:
+  sigma_a_mps2: 3.0
+
+ca:                             # single-model CA mode (auto uses auto.ca below)
+  sigma_j_mps3: 1.0
+
+# Automatic model selection: parallel EKF bank updated by likelihood (see core/ekf.py AutoConfig).
+# Filter-bank Q values: CV stays tight so it dominates on straight motion.
+auto:
+  models: [cv, ca, ctrv]
+  tau_switch_s: 5.0             # Markov mean dwell time between maneuver regimes
+  hysteresis: 0.2               # switch active model when mu_new >= mu_old + 0.2
+  cv: {sigma_a_mps2: 0.3}
+  ca: {sigma_j_mps3: 2.0}
+  ctrv: {sigma_a_mps2: 0.3, sigma_alpha_rad_s2: 0.05}
+
+# Separate Q for 60 s open-loop prediction ("maneuver intent uncertainty"); null reuses filter Q.
+pred_ctrv:
+  sigma_a_mps2: 3.0
+  sigma_alpha_rad_s2: 0.10
+  sigma_start_mps2: 3.0         # stopped target: isotropic start-direction uncertainty
+pred_cv:
+  sigma_a_mps2: 3.0
+pred_ca:
+  sigma_j_mps3: 1.0
+  tau_a_s: 3.0                  # Singer decay on predicted acceleration (avoids extrapolating a*t^2/2 for 60 s)
+
+alt:
+  sigma_a_up_mps2: 0.3

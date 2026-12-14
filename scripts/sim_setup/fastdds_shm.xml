@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fast DDS profile (default ROS 2 Humble RMW) for drone_chase.
+  scripts/sim_setup/env.sh sets FASTRTPS_DEFAULT_PROFILES_FILE to this file.
+
+  Rationale: A 1440x1080 RGB camera frame (~4.67 MB) at 60 Hz exceeds Fast DDS's
+  default 512 KB shared-memory segment, causing fallback to fragmented UDP loopback
+  packets that overflow default socket buffers and drop frames. Configuring a 64 MB
+  SHM transport (~13 frames) preserves full frame rate for local participants while
+  retaining UDPv4 for discovery and remote hosts (e.g., RViz or ground station).
+-->
+<profiles xmlns="http://www.eprosima.com/xml/schemas/fastdds-profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>dc_shm</transport_id>
+      <type>SHM</type>
+      <segment_size>67108864</segment_size>
+      <port_queue_capacity>512</port_queue_capacity>
+    </transport_descriptor>
+    <transport_descriptor>
+      <transport_id>dc_udp</transport_id>
+      <type>UDPv4</type>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="drone_chase_default" is_default_profile="true">
+    <rtps>
+      <useBuiltinTransports>false</useBuiltinTransports>
+      <userTransports>
+        <transport_id>dc_shm</transport_id>
+        <transport_id>dc_udp</transport_id>
+      </userTransports>
+    </rtps>
+  </participant>
+</profiles>

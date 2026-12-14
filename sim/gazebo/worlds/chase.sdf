@@ -1,0 +1,166 @@
+<?xml version="1.0" ?>
+<!--
+  drone_chase simulation world (Gazebo Harmonic + ArduPilot SITL, ardupilot_gazebo plugin).
+  Gazebo world frame = ENU around project Origin (docs/CONVENTIONS.md §6): x = East, y = North, z = Up,
+  origin at the base of the ISAC station. <spherical_coordinates> MUST match configs/origin.json
+  (verified by scripts/sim_setup/run_chase_sim.sh before launch). SITL home = drone spawn (5, 5, 0) in GPS.
+  Target entity "Target" (default model://target_iris): posed each tick by scenario_node via /world/chase/set_pose.
+-->
+<sdf version="1.9">
+  <world name="chase">
+    <physics name="1ms" type="ignore">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+
+    <scene>
+      <ambient>0.9 0.9 0.9</ambient>
+      <background>0.75 0.82 0.9</background>
+      <sky></sky>
+    </scene>
+
+    <spherical_coordinates>
+      <latitude_deg>36.721893</latitude_deg>
+      <longitude_deg>127.495898</longitude_deg>
+      <elevation>60.0</elevation>
+      <heading_deg>0</heading_deg>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+    </spherical_coordinates>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 100 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.5 0.2 -0.9</direction>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>6000 6000</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>6000 6000</size></plane></geometry>
+          <material><ambient>0.45 0.5 0.42 1</ambient><diffuse>0.45 0.5 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 200 m x 300 m concrete facility compound centered on Origin (outer ground plane remains underneath for far crashes) -->
+    <model name="facility_ground">
+      <static>true</static>
+      <pose>0 0 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="pad">
+          <geometry><box><size>300 200 0.02</size></box></geometry>
+          <material><ambient>0.58 0.59 0.57 1</ambient><diffuse>0.58 0.59 0.57 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 5 rectangular workshop buildings around the 200 x 300 m facility ground (5-10 m tall, 5-10 m x 10-15 m footprint),
+         positioned safely clear of BASE (0, 0) and drone spawn (5, 5). -->
+    <model name="workshop_1">
+      <static>true</static>
+      <pose>35 28 3.75 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>14 8 7.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>14 8 7.5</size></box></geometry>
+          <material><ambient>0.68 0.69 0.71 1</ambient><diffuse>0.68 0.69 0.71 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="workshop_2">
+      <static>true</static>
+      <pose>-42 35 4.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>12 9 9.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>12 9 9.0</size></box></geometry>
+          <material><ambient>0.62 0.65 0.68 1</ambient><diffuse>0.62 0.65 0.68 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="workshop_3">
+      <static>true</static>
+      <pose>48 -32 3.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>15 10 6.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>15 10 6.5</size></box></geometry>
+          <material><ambient>0.72 0.70 0.66 1</ambient><diffuse>0.72 0.70 0.66 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="workshop_4">
+      <static>true</static>
+      <pose>-38 -40 4.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>11 7 8.0</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>11 7 8.0</size></box></geometry>
+          <material><ambient>0.65 0.66 0.64 1</ambient><diffuse>0.65 0.66 0.64 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="workshop_5">
+      <static>true</static>
+      <pose>18 -58 2.75 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>13 6 5.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>13 6 5.5</size></box></geometry>
+          <material><ambient>0.70 0.71 0.73 1</ambient><diffuse>0.70 0.71 0.73 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- White BASE / ISAC station at Origin: 12.5 m cylindrical tower + R=2.5 m radome hemisphere -> exact 15.0 m height -->
+    <model name="BASE">
+      <static>true</static>
+      <link name="link">
+        <visual name="body">
+          <pose>0 0 6.25 0 0 0</pose>
+          <geometry><cylinder><radius>2.5</radius><length>12.5</length></cylinder></geometry>
+          <material><ambient>0.96 0.96 0.97 1</ambient><diffuse>0.96 0.96 0.97 1</diffuse></material>
+        </visual>
+        <visual name="dome">
+          <pose>0 0 12.5 0 0 0</pose>
+          <geometry><sphere><radius>2.5</radius></sphere></geometry>
+          <material><ambient>0.98 0.98 0.99 1</ambient><diffuse>0.98 0.98 0.99 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Aerial target entity named "Target" (scenario_node moves it via /world/chase/set_pose). -->
+    <include>
+      <uri>model://target_iris</uri>
+      <name>Target</name>
+      <pose>400 0 2 0 0 3.14159265</pose>
+    </include>
+
+    <include>
+      <uri>model://iris_fixed_cam</uri>
+      <name>iris</name>
+      <pose degrees="true">5 5 0.195 0 0 90</pose>
+    </include>
+  </world>
+</sdf>

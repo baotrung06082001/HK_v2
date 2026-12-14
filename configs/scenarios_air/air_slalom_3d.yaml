@@ -1,0 +1,18 @@
+# Agile 3D target: continuous 3D porpoise slalom combining lateral +/-65 m weaving with vertical ~55-120 m oscillation.
+# Starts 1200 m East of BS at 100 m altitude heading West (psi = 180 deg).
+name: air_slalom_3d
+description: Continuous 3D slalom weaving +/-65 m laterally while porpoising between ~55 m and ~120 m altitude through the BS zone.
+seed: 43
+dt_s: 0.02
+grade_smooth_m: 35.0
+start: {e_m: 1200.0, n_m: 0.0, up_m: 100.0, psi_deg: 180.0, speed_mps: 14.0}
+speed_random: {min_mps: 10.0, max_mps: 14.0, knot_spacing_s: 10.0}
+segments:
+  - {type: straight, length_m: 150.0, speed_mps: 14.0}
+  - {type: lane_change, offset_m: 65.0, length_m: 240.0, grade: -0.16}
+  - {type: lane_change, offset_m: -130.0, length_m: 260.0, grade: 0.22}
+  - {type: lane_change, offset_m: 130.0, length_m: 260.0, grade: -0.24}
+  - {type: lane_change, offset_m: -130.0, length_m: 260.0, grade: 0.22}
+  - {type: lane_change, offset_m: 130.0, length_m: 260.0, grade: -0.22}
+  - {type: lane_change, offset_m: -65.0, length_m: 240.0, grade: 0.16}
+  - {type: straight, length_m: 300.0}

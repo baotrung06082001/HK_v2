@@ -1,0 +1,18 @@
+name: long_oval
+description: "Oval track (300 m straights + R = 70 m semicircles, 13 m/s), 3 laps ~240 s: steady left turns with omega stepping between 0 and 0.19 rad/s."
+seed: 12
+dt_s: 0.02
+start: {e_m: -150.0, n_m: 0.0, up_m: 0.0, psi_deg: 0.0, speed_mps: 13.0}
+segments:
+  - {type: straight, length_m: 300.0, speed_mps: 13.0}
+  - {type: arc, radius_m: 70.0, angle_deg: 180.0}
+  - {type: straight, length_m: 300.0}
+  - {type: arc, radius_m: 70.0, angle_deg: 180.0}
+  - {type: straight, length_m: 300.0}
+  - {type: arc, radius_m: 70.0, angle_deg: 180.0}
+  - {type: straight, length_m: 300.0}
+  - {type: arc, radius_m: 70.0, angle_deg: 180.0}
+  - {type: straight, length_m: 300.0}
+  - {type: arc, radius_m: 70.0, angle_deg: 180.0}
+  - {type: straight, length_m: 300.0}
+  - {type: arc, radius_m: 70.0, angle_deg: 180.0}

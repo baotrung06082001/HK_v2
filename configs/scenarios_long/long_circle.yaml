@@ -1,0 +1,9 @@
+name: long_circle
+description: "Large orbit around base (R = 200 m, 20 m/s, a_lat = 2 m/s^2, 2.5 laps): nearly constant omega for ~60 s where CTRV outperforms CV at long horizons (150 s total)."
+seed: 11
+dt_s: 0.02
+start: {e_m: 160.0, n_m: -80.0, up_m: 0.0, psi_deg: 90.0, speed_mps: 20.0}
+segments:
+  - {type: straight, length_m: 60.0, speed_mps: 20.0}
+  - {type: arc, radius_m: 200.0, angle_deg: 450.0, speed_mps: 20.0}
+  - {type: arc, radius_m: 200.0, angle_deg: 450.0, speed_mps: 20.0}

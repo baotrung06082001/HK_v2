@@ -1,0 +1,9 @@
+name: constant_turn
+description: Straight 100 m, steady 270 deg left turn (R = 80 m) at 12 m/s, straight 100 m. Tests CTRV (constant omega, a_lat = 1.8 m/s^2).
+seed: 2
+dt_s: 0.02
+start: {e_m: 0.0, n_m: 0.0, up_m: 0.0, psi_deg: 0.0, speed_mps: 12.0}
+segments:
+  - {type: straight, length_m: 100.0, speed_mps: 12.0}
+  - {type: arc, radius_m: 80.0, angle_deg: 270.0, speed_mps: 12.0}
+  - {type: straight, length_m: 100.0, speed_mps: 12.0}

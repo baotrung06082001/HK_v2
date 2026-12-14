@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.16)
+project(drone_chase_gz_plugins CXX)
+# Gazebo plugins for drone_chase (gz-sim 8 / Harmonic). Build: bash scripts/sim_setup/build_plugins.sh
+find_package(gz-cmake3 REQUIRED)
+gz_find_package(gz-sim8 REQUIRED)
+gz_find_package(gz-plugin2 REQUIRED COMPONENTS register)
+set(CMAKE_CXX_STANDARD 17)
+add_library(KsisrPropulsion SHARED KsisrPropulsion.cc)
+target_link_libraries(KsisrPropulsion PRIVATE gz-sim8::gz-sim8 gz-plugin2::register)
+# 1-axis self-leveling pitch gimbal plugin for the onboard camera (sim/gazebo_model.py write_camera_model gimbal=True)
+add_library(GimbalLevel SHARED GimbalLevel.cc)
+target_link_libraries(GimbalLevel PRIVATE gz-sim8::gz-sim8 gz-plugin2::register)
+# Visual-only propeller/rotor spin plugin for aerial target models
+add_library(PropSpin SHARED PropSpin.cc)
+target_link_libraries(PropSpin PRIVATE gz-sim8::gz-sim8 gz-plugin2::register)
+# GUI plugin (gz-gui 8): rigidly locks the Gazebo viewport camera behind a followed entity (scripts/sim_setup/chase_gui_config.py)
+find_package(Qt5 COMPONENTS Core Quick REQUIRED)
+gz_find_package(gz-gui8 REQUIRED)
+gz_find_package(gz-rendering8 REQUIRED)
+add_library(ChaseCamera SHARED ChaseCamera.cc ChaseCamera.qrc)
+set_target_properties(ChaseCamera PROPERTIES AUTOMOC ON AUTORCC ON)
+target_link_libraries(ChaseCamera PRIVATE gz-gui8::gz-gui8 gz-rendering8::gz-rendering8 gz-plugin2::register
+                      Qt5::Core Qt5::Quick)

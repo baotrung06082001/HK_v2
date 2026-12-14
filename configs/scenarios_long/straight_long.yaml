@@ -1,0 +1,7 @@
+name: straight_long
+description: Straight 4 km at 20 m/s heading East (200 s). Used for fast-drone approach speed-ratio and range sweeps.
+seed: 21
+dt_s: 0.02
+start: {e_m: 0.0, n_m: 0.0, up_m: 0.0, psi_deg: 0.0, speed_mps: 20.0}
+segments:
+  - {type: straight, length_m: 4000.0, speed_mps: 20.0}

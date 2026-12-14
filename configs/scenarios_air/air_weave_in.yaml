@@ -1,0 +1,15 @@
+# Airborne target (drone / fixed-wing UAV). Spawns 1200 m from BS at 100 m altitude, heading toward BS (ψ = 180°); BS is ENU origin.
+# Geometry is defined relative to spawn pose -> matches design when spawned 1200 m from BS pointing directly at BS.
+# Turns use 2D coordinated bank (φ = atan(v²/(gR))); altitude follows grade (-0.052 ≈ 3° descent, +0.08 ≈ 4.6° climb).
+name: air_weave_in
+description: Lateral weave (±50 m) inbound toward and over BS at 100 m altitude.
+seed: 33
+dt_s: 0.02
+start: {e_m: 1200.0, n_m: 0.0, up_m: 100.0, psi_deg: 180.0, speed_mps: 14.0}
+speed_random: {min_mps: 10.0, max_mps: 14.0, knot_spacing_s: 15.0}   # Random speed 10-14 m/s (seeded)
+segments:
+  - {type: straight, length_m: 300.0, speed_mps: 14.0}
+  - {type: lane_change, offset_m: 50.0, length_m: 300.0}
+  - {type: lane_change, offset_m: -100.0, length_m: 300.0}
+  - {type: lane_change, offset_m: 50.0, length_m: 300.0}
+  - {type: straight, length_m: 600.0}

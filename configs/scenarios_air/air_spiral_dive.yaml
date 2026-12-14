@@ -1,0 +1,15 @@
+# Agile 3D target: corkscrew spiral dive over the BS zone into low-altitude ground clutter, then pull-up exit.
+# Starts 1200 m East of BS at 100 m altitude heading West (psi = 180 deg).
+name: air_spiral_dive
+description: Climb to 140 m, fly over BS, execute a 1.5-turn corkscrew spiral dive (R 100 m) down to ~41 m, then pull up and climb out.
+seed: 41
+dt_s: 0.02
+grade_smooth_m: 40.0
+start: {e_m: 1200.0, n_m: 0.0, up_m: 100.0, psi_deg: 180.0, speed_mps: 14.0}
+speed_random: {min_mps: 10.0, max_mps: 14.0, knot_spacing_s: 12.0}
+segments:
+  - {type: straight, length_m: 400.0, grade: 0.10, speed_mps: 14.0}
+  - {type: straight, length_m: 800.0}
+  - {type: arc, radius_m: 100.0, angle_deg: 540.0, grade: -0.105}
+  - {type: arc, radius_m: 100.0, angle_deg: 180.0, grade: 0.10}
+  - {type: straight, length_m: 500.0, grade: 0.08}

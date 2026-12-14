@@ -1,0 +1,25 @@
+# Detector dependencies for Python 3.10 + ROS 2 Humble.
+#
+# Create the detector venv with system site-packages so ROS 2 (rclpy, cv_bridge)
+# and the system OpenCV/GStreamer build remain visible:
+#   python3.10 -m venv --system-site-packages "Drone Detection/.venv"
+#   "Drone Detection/.venv/bin/pip" install -r "Drone Detection/requirements.txt"
+#
+# Important: Do NOT overwrite the system OpenCV/GStreamer package if cv_bridge
+# fails to import or loses GStreamer support. If pip pulls in a wheel of
+# opencv-python / opencv-python-headless, remove it from the venv:
+#   "Drone Detection/.venv/bin/pip" uninstall -y opencv-python opencv-python-headless
+#
+# For GPU acceleration, install CUDA-enabled PyTorch first (matching your driver),
+# then install optional SAHI add-ons with --no-deps if needed (see requirements_sahi.txt).
+
+numpy<2
+ultralytics
+boxmot
+sahi==0.11.20
+shapely>=2.0,<2.2
+pybboxes==0.1.6
+fire==0.7.1
+terminaltables==3.1.10
+termcolor==3.3.0
+click==8.5.0

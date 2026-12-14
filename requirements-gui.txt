@@ -1,0 +1,5 @@
+# Only required for GUI (python -m gui ...) and test_gui_*.py; not required for planner/EKF.
+-r requirements.txt
+# Avoid 6.12.0: void Qt calls decrement the refcount of None (not immortal on Python 3.10),
+# causing "Fatal Python error: none_dealloc" after tens of thousands of calls (6.8.3-6.11.3 unaffected).
+PySide6>=6.6,<6.12

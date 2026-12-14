@@ -1,0 +1,71 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 50
+      Plane Cell Count: 40
+      Color: 160; 160; 164
+    - Class: rviz_default_plugins/Odometry
+      Name: Car truth (red)
+      Enabled: true
+      Topic: {Value: /chase/car/truth, Depth: 5, Reliability Policy: Reliable}
+      Keep: 600
+      Position Tolerance: 1
+      Angle Tolerance: 0.5
+      Shape: {Value: Arrow, Color: 220; 30; 30, Alpha: 1, Shaft Length: 4, Shaft Radius: 0.6, Head Length: 2, Head Radius: 1.2}
+      Covariance: {Value: false}
+    - Class: rviz_default_plugins/Path
+      Name: Prediction 60 s (orange, dashed in GUI)
+      Enabled: true
+      Topic: {Value: /chase/prediction/path, Depth: 5, Reliability Policy: Reliable}
+      Color: 255; 140; 0
+      Line Style: Billboards
+      Line Width: 0.8
+    - Class: rviz_default_plugins/Odometry
+      Name: Car estimate
+      Enabled: true
+      Topic: {Value: /chase/car/estimate, Depth: 5, Reliability Policy: Reliable}
+      Keep: 1
+      Shape: {Value: Arrow, Color: 255; 170; 60, Alpha: 1, Shaft Length: 4, Shaft Radius: 0.6, Head Length: 2, Head Radius: 1.2}
+      Covariance: {Value: false}
+    - Class: rviz_default_plugins/Path
+      Name: Drone plan (blue)
+      Enabled: true
+      Topic: {Value: /chase/plan/path, Depth: 5, Reliability Policy: Reliable}
+      Color: 30; 90; 230
+      Line Style: Billboards
+      Line Width: 0.6
+    - Class: rviz_default_plugins/Odometry
+      Name: Drone
+      Enabled: true
+      Topic: {Value: /chase/drone/state, Depth: 5, Reliability Policy: Reliable}
+      Keep: 600
+      Position Tolerance: 1
+      Angle Tolerance: 0.5
+      Shape: {Value: Axes, Axes Length: 3, Axes Radius: 0.3}
+      Covariance: {Value: false}
+    - Class: rviz_default_plugins/Image
+      Name: Fixed camera
+      Enabled: true
+      Topic: {Value: /chase/camera/image, Depth: 1, Reliability Policy: Best Effort}
+  Global Options:
+    Fixed Frame: chase_enu
+    Background Color: 240; 240; 240
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 1.5
+      X: 150
+      Y: 0
+Window Geometry:
+  Width: 1400
+  Height: 900

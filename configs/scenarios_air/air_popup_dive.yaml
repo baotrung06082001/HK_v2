@@ -1,0 +1,15 @@
+# Agile 3D target: low-altitude terrain-hugging approach, steep pop-up climb with lateral jink, then sharp dive over BS.
+# Starts 1200 m East of BS at 100 m altitude heading West (psi = 180 deg).
+name: air_popup_dive
+description: Descend to 30 m low approach, pop up steeply to ~130 m with lateral jink, dive sharply through BS down to ~36 m, then pull out.
+seed: 42
+dt_s: 0.02
+grade_smooth_m: 35.0
+start: {e_m: 1200.0, n_m: 0.0, up_m: 100.0, psi_deg: 180.0, speed_mps: 14.0}
+speed_random: {min_mps: 10.0, max_mps: 14.0, knot_spacing_s: 12.0}
+segments:
+  - {type: straight, length_m: 400.0, grade: -0.175, speed_mps: 14.0}
+  - {type: straight, length_m: 250.0}
+  - {type: lane_change, offset_m: 50.0, length_m: 350.0, grade: 0.285}
+  - {type: lane_change, offset_m: -50.0, length_m: 400.0, grade: -0.235}
+  - {type: straight, length_m: 500.0, grade: 0.12}

@@ -1,0 +1,7 @@
+name: straight
+description: Straight 600 m at 20 m/s (~72 km/h) heading East. Tests CV model.
+seed: 1
+dt_s: 0.02
+start: {e_m: 0.0, n_m: 0.0, up_m: 0.0, psi_deg: 0.0, speed_mps: 20.0}
+segments:
+  - {type: straight, length_m: 600.0, speed_mps: 20.0}

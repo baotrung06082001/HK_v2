@@ -1,0 +1,9 @@
+# Add-ons only. Install with --no-deps to retain the working CUDA Torch,
+# NumPy and system OpenCV/GStreamer. See README_VI.md.
+sahi==0.11.20
+shapely==2.2.0
+pybboxes==0.1.6
+fire==0.7.1
+terminaltables==3.1.10
+termcolor==3.3.0
+click==8.5.0

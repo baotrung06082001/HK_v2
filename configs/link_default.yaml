@@ -1,0 +1,59 @@
+rate_hz: 10.0
+epoch_jitter_s: 0.002          # sampling timestamp jitter std
+source: isac_sim
+
+station: {e_m: 0.0, n_m: 0.0, up_m: 15.0}         # ISAC station antenna (origin at station base, 15 m mast)
+
+noise:
+  mode: snr                    # "snr": derive sigma from SNR(r); "fixed": use constant sigma_* values
+  bandwidth_hz: 100.0e+6        # sigma_r = c / (2B * sqrt(2 * SNR))
+  carrier_hz: 28.0e+9           # carrier frequency (lambda for sigma_vr)
+  beamwidth_az_deg: 5.0        # sigma_az = bw / (k * sqrt(2 * SNR))
+  beamwidth_el_deg: 8.0
+  monopulse_k: 1.6
+  t_cpi_s: 0.01                # sigma_vr = lambda / (2 * T * sqrt(2 * SNR))
+  snr_ref_db: 35.0             # SNR at r_ref
+  r_ref_m: 100.0
+  snr_exponent: 4.0            # SNR ~ r^-4 (monostatic radar); use 2-3 for one-way link
+  snr_max_db: 50.0
+  tangential_vel_per_s: 0.3    # sigma_vt = k * r * sigma_az
+  report_sigma_scale: 1.0      # != 1 scales reported sigma (overconfident/conservative for NEES/NIS tests)
+  report_sigma_floor_r_m: 0.5        # reported sigma floor for calibration bias (does not alter true noise); 0 = naive node
+  report_sigma_floor_ang_deg: 0.1
+  # used only when mode = fixed:
+  sigma_r_m: 1.0
+  sigma_az_deg: 0.5
+  sigma_el_deg: 1.0
+  sigma_vr_mps: 0.1
+  sigma_vt_mps: 1.0
+
+bias:                          # Gauss-Markov: b' = -b/tau + q*w; tau_s: null for pure random walk
+  range_m: {sigma_per_sqrt_s: 0.05, tau_s: 60.0, init_std: 0.5, max_abs: 3.0}
+  az_deg:  {sigma_per_sqrt_s: 0.01, tau_s: 60.0, init_std: 0.1, max_abs: 0.5}
+  el_deg:  {sigma_per_sqrt_s: 0.01, tau_s: 60.0, init_std: 0.1, max_abs: 0.5}
+  vr_mps:  {sigma_per_sqrt_s: 0.0,  tau_s: null, init_std: 0.0, max_abs: null}
+
+drop:
+  p_random: 0.05
+  burst: {p_gb: 0.01, p_bg: 0.3, p_loss_bad: 1.0}   # burst packet loss (Gilbert-Elliott); p_gb = 0 disables
+  snr_min_db: 0.0              # below this SNR -> missed detection
+  max_range_m: null
+  az_center_deg: null          # azimuth coverage center (null = 360 deg)
+  az_halfwidth_deg: 180.0
+  el_min_deg: -90.0
+  el_max_deg: 90.0
+  blackout_zones: []           # e.g. [{shape: circle, e_m: 300, n_m: 0, radius_m: 40}]
+  blackout_times_s: []         # e.g. [[20.0, 23.5]]
+  p_missing_vel: 0.0           # probability a received packet omits velocity
+  p_missing_alt: 0.0           # probability a received packet omits altitude
+
+delay:                         # delay = base + Exp(mean = jitter_mean) (+ spike_s with prob spike_prob)
+  base_s: 0.05
+  jitter_mean_s: 0.02
+  spike_prob: 0.01
+  spike_s: 0.4                 # spike > measurement period -> out-of-sequence arrival
+
+clock:                         # eps(t) = offset + drift*t + random walk; eps > 0: ISAC clock runs ahead of drone
+  offset_s: 0.005
+  drift_ppm: 0.5
+  rw_sigma_s_per_sqrt_s: 0.0

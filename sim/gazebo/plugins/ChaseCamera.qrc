@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="ChaseCamera/">
+    <file>ChaseCamera.qml</file>
+  </qresource>
+</RCC>
