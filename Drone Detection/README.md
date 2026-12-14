@@ -10,7 +10,7 @@ Accepts video files, webcams, or live network streams and outputs bounding boxes
 | `all_v3t_bestoverall` | `outputs/train/all_v3t/weights/best.pt` | Best overall: bird-robust + tiny-drone recall, strong wide-lens range |
 | `all_v3_bestforbird` | `outputs/train/all_v3/weights/best.pt` | Lowest bird false-alarm rate |
 | `all_v2_bestwithoutbird_75mm` | `outputs/train/all_v1/weights/best.pt` | Default verified baseline for long-lens detection in bird-free scenes |
-| `original` | `weights/best.pt` | Base YOLOv8s model trained on real Anti-UAV300 footage |
+| `original` | `weights/best.pt` | Base YOLOv8s model trained on real Anti-UAV300 footage (temporarily deleted)|
 
 ## 2. Quick Start
 

@@ -64,7 +64,7 @@ DETECTOR_WEIGHTS: List[DetectorWeights] = [
     DetectorWeights("original", "Original weights/best.pt (Anti-UAV300)", "",
                     "YOLOv8s trained on real Anti-UAV300 videos (no Gazebo fine-tune). Use for real-camera footage."),
 ]
-DEFAULT_KEY = "all_v2_bestwithoutbird_75mm"   # verified clean-baseline default weight whenever present on disk
+DEFAULT_KEY = "all_v3t_bestoverall"   # verified clean-baseline default weight whenever present on disk
 # Short key aliases accepted by find() / has_key() / set_key() / --detect-weights.
 # Weight folders on disk use outputs/train/all_v1, all_v3, all_v3t.
 KEY_ALIASES: Dict[str, str] = {
